@@ -25,7 +25,7 @@ Los datos de cada práctica se guardan en el navegador del equipo y se pueden ex
 | Canales | 4. Calibración y coeficiente de un vertedero | En preparación |
 
 ## Fuentes
-- Ecuaciones y procedimientos: guías del Laboratorio de Hidráulica (Ing. Luis Ayala). Cada práctica indica las páginas de referencia.
+- Ecuaciones y procedimientos: guías del Laboratorio de Hidráulica (Ing. Luis Ayala). Las páginas de referencia de cada ecuación están anotadas en el código fuente.
 - Densidad del agua según la temperatura: *Densidad del agua líquida entre 0 °C y 100 °C (1 atm)*, Universidad de Granada, material docente (www.ugr.es/~elenasb); tabla elaborada por vaxasoftware.com. Para temperaturas con decimales se interpola linealmente.
 
 ## Estructura

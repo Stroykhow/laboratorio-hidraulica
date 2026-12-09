@@ -40,12 +40,12 @@ function seccionCalibracion(st, k, titulo, conGravimetrico) {
     </div>
     ${conGravimetrico ? aviso('En cada dato llena <b>o</b> el peso del conjunto (gravimétrico) <b>o</b> el volumen (volumétrico).') : ''}
     ${tablaDatos(st, `${k}.filas`, cols, 10, { excluir: true })}
-    <p class="nota">Guía, pág. 34: mínimo 10 caudales diferentes. Marca <b>Excluir</b> en los puntos que no se ajusten a la curva para despreciarlos en el ajuste.</p>
+    <p class="nota">Mínimo 10 caudales diferentes. Marca <b>Excluir</b> en los puntos que no se ajusten a la curva para despreciarlos en el ajuste.</p>
     <h3>Resultados</h3>
     <div id="res-${k}"></div>
     <div class="graficas"><div id="g1-${k}" class="fig"></div><div id="g2-${k}" class="fig"></div></div>
     <h3>Comparación con el método gráfico</h3>
-    <p class="nota">Guía, pág. 34, punto 6: escribe los K y n que obtengas trazando la recta en papel doblemente logarítmico para compararlos con los de mínimos cuadrados.</p>
+    <p class="nota">Escribe los K y n que obtengas trazando la recta en papel doblemente logarítmico para compararlos con los de mínimos cuadrados.</p>
     <div class="grid g4">${campo(st, `${k}.Kg`, 'K (método gráfico)')}${campo(st, `${k}.ng`, 'n (método gráfico)')}</div>
     <div id="cmp-${k}"></div>
     ${areaTexto(st, `${k}.obs`, 'Análisis y observaciones')}
@@ -91,7 +91,7 @@ function pintarCalibracion(cont, st, k, conGravimetrico, nombre) {
     html += `<div class="ecuacion"><span>Ecuación de calibración del ${nombre} (mínimos cuadrados, ${reg.N} puntos)</span>
       <strong>Q = ${fmt(reg.C, 6)} · ΔH<sup>${fmt(reg.n, 4)}</sup></strong>
       <small>Q en ${uQ} · ΔH en ${etP(uP)} · K = ${fmt(reg.C, 6)} · n = ${fmt(reg.n, 4)} · b = log K = ${fmt(reg.b, 5)}</small></div>
-      <details><summary>Ver sumatorias del ajuste (anexo, pág. 36)</summary>
+      <details><summary>Ver sumatorias del ajuste por mínimos cuadrados</summary>
       <p class="mono">x = log ΔH · y = log Q · N = ${reg.N}<br>Σx = ${fmt(reg.sumas.Sx, 6)} · Σy = ${fmt(reg.sumas.Sy, 6)} · Σx² = ${fmt(reg.sumas.Sxx, 6)} · Σxy = ${fmt(reg.sumas.Sxy, 6)}<br>
       b = (Σy·Σx² − Σx·Σxy) / (N·Σx² − (Σx)²) = ${fmt(reg.b, 6)}<br>n = (N·Σxy − Σx·Σy) / (N·Σx² − (Σx)²) = ${fmt(reg.n, 6)}<br>K = 10ᵇ = ${fmt(reg.C, 6)}</p></details>`;
   } else if (filas.length) html += aviso('Se necesitan al menos 2 puntos con ΔH mayor que cero para el ajuste.');
@@ -155,9 +155,9 @@ export default {
     <section class="tarjeta intro">
       <p>Calibración del tubo Venturi y del orificio como aforadores de caudal. El caudal de referencia se mide por los métodos volumétrico y gravimétrico.</p>
       <div class="ecuaciones">
-        <div><span>Volumétrico (pág. 32)</span><b>Q = ∀ / t</b></div>
-        <div><span>Gravimétrico (pág. 31)</span><b>Q = W / (γ·t)</b></div>
-        <div><span>Venturi y orificio (págs. 33 y 35)</span><b>Q = K·ΔHⁿ</b></div>
+        <div><span>Volumétrico</span><b>Q = ∀ / t</b></div>
+        <div><span>Gravimétrico</span><b>Q = W / (γ·t)</b></div>
+        <div><span>Venturi y orificio</span><b>Q = K·ΔHⁿ</b></div>
       </div>
     </section>
 
@@ -180,7 +180,7 @@ export default {
     ${seccionCalibracion(st, 'ori', 'Orificio o diafragma', false)}
 
     <section class="tarjeta">
-      <h2>Informe (guía, pág. 34)</h2>
+      <h2>Informe</h2>
       <ol class="informe">
         <li>Curva experimental Q = f(ΔH): <span class="ok">gráfica automática en cada aforador</span>.</li>
         <li>Constantes K y n por mínimos cuadrados, despreciando los puntos que no se ajusten: <span class="ok">calculadas; usa la casilla Excluir</span>.</li>
@@ -189,7 +189,7 @@ export default {
         <li>Recta Q–ΔH en papel doblemente logarítmico y cálculo de K y n: <span class="ok">gráfica log–log</span>; el trazado manual lo haces tú.</li>
         <li>Comparación de K y n por mínimos cuadrados y por el método gráfico: <span class="ok">tabla de comparación</span>.</li>
       </ol>
-      <p class="nota">El orificio repite el procedimiento y el informe del tubo Venturi (pág. 35).</p>
+      <p class="nota">El orificio repite el procedimiento y el informe del tubo Venturi.</p>
       ${areaTexto(st, 'conclusiones', 'Conclusiones')}
     </section>`;
   },
@@ -214,7 +214,7 @@ export default {
       rg.map((r) => ({ celdas: [r.i + 1, fmt(r.w), fmt(r.m, 4), fmt(r.W, 4), fmt(r.t), fmt(r.Q, 6), fmt(r.Q * 1e3, 5)] })));
     if (rg.length && Number.isFinite(T)) {
       hg += `<p class="resumen">ρ (${fmt(T, 2)} °C) = <b>${fmt(densidadAgua(T), 3)} kg/m³</b> · γ = ρ·g = <b>${fmt(densidadAgua(T) * G, 1)} N/m³</b> · Caudal promedio: <b>${fmt(promedio(rg.map((r) => r.Q)) * 1e3, 5)} L/s</b></p>
-        <p class="nota">Fuente de la densidad: ${esc(FUENTE_TABLA)} g = ${G} m/s² (guía, pág. 5).</p>`;
+        <p class="nota">Fuente de la densidad: ${esc(FUENTE_TABLA)} g = ${G} m/s².</p>`;
     }
     cont.querySelector('#res-grav').innerHTML = hg;
 

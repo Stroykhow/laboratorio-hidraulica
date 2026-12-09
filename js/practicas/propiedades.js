@@ -72,12 +72,12 @@ export default {
     <section class="tarjeta intro">
       <p>Determinación experimental de la densidad de un fluido por diferentes métodos, y de su peso específico, volumen específico y gravedad específica.</p>
       <div class="ecuaciones">
-        <div><span>Densidad (pág. 2)</span><b>ρ = m / ∀</b></div>
-        <div><span>Peso específico (pág. 4)</span><b>γ = ρ·g</b></div>
-        <div><span>Volumen específico (pág. 3)</span><b>Vs = 1 / ρ</b></div>
-        <div><span>Gravedad específica (pág. 5)</span><b>S = ρ / ρ<sub>ref</sub></b></div>
+        <div><span>Densidad</span><b>ρ = m / ∀</b></div>
+        <div><span>Peso específico</span><b>γ = ρ·g</b></div>
+        <div><span>Volumen específico</span><b>Vs = 1 / ρ</b></div>
+        <div><span>Gravedad específica</span><b>S = ρ / ρ<sub>ref</sub></b></div>
       </div>
-      <p class="nota">Fluido de referencia: agua a 4 °C, ρ = 1000 kg/m³ (pág. 5). g = ${G} m/s². El peso del conjunto es el peso del recipiente más el del fluido.</p>
+      <p class="nota">Fluido de referencia: agua a 4 °C, ρ = 1000 kg/m³. g = ${G} m/s². El peso del conjunto es el peso del recipiente más el del fluido.</p>
     </section>
 
     <section class="tarjeta" id="sec-vol">
@@ -90,7 +90,7 @@ export default {
         ${selector(st, 'vol.modo', 'El volumen anotado es', [['total', 'Total en el beaker'], ['paso', 'Agregado en cada paso']], 'total')}
       </div>
       ${tablaDatos(st, 'vol.filas', [{ k: 'w', t: `Peso del conjunto (${u('vol.uM', 'g')})` }, { k: 'v', t: `Volumen del fluido (${u('vol.uV', 'mL')})` }], 10)}
-      <p class="nota">Guía, pág. 6: repetir de 6 a 10 veces agregando volúmenes conocidos. La densidad se calcula de dos formas: con todo el fluido acumulado en el beaker y solo con lo agregado en cada intervalo.</p>
+      <p class="nota">Repetir de 6 a 10 veces agregando volúmenes conocidos. La densidad se calcula de dos formas: con todo el fluido acumulado en el beaker y solo con lo agregado en cada intervalo.</p>
       <h3>Resultados</h3><div id="res-vol"></div>
       <div class="graficas"><div id="g-vol" class="fig"></div></div>
     </section>
@@ -134,7 +134,7 @@ export default {
           ${campo(st, `den.f${f}.L`, 'Lectura del densímetro')}
         </div>`).join('')}
       </div>
-      <p class="nota">El densímetro mide la densidad relativa del líquido (pág. 11), es decir, la gravedad específica S.</p>
+      <p class="nota">El densímetro mide la densidad relativa del líquido, es decir, la gravedad específica S.</p>
       <h3>Resultados</h3><div id="res-den"></div>
     </section>
 
@@ -144,7 +144,7 @@ export default {
     </section>
 
     <section class="tarjeta">
-      <h2>Informe (guía, págs. 7–8)</h2>
+      <h2>Informe</h2>
       <ol class="informe" type="A">
         <li>Densidad para cada intervalo de peso: <span class="ok">calculada (acumulada y por intervalo)</span>.</li>
         <li>Peso específico para cada intervalo: <span class="ok">calculado</span>.</li>
