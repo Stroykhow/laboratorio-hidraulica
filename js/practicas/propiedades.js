@@ -37,8 +37,29 @@ function comparacion(s, rhoProm) {
   return `<p class="resumen">Comparación (informe E): ρ promedio = <b>${fmt(rhoProm, 2)} kg/m³</b> · ${esc(ref.texto)} = <b>${fmt(ref.valor, 2)} kg/m³</b> · error = <b>${fmt(errorPorc(rhoProm, ref.valor), 2)} %</b></p>`;
 }
 
+// Datos de ejemplo: caso ideal (no son mediciones reales).
+// Agua a 18 °C con la densidad de la tabla; "fluido adicional" con ρ = 880 kg/m³.
+function ejemplo() {
+  const T = 18, rA = densidadAgua(T) / 1000, rF = 0.88; // g/mL
+  const r2 = (x) => String(Math.round(x * 100) / 100);
+  const beaker = 85.3, pic = 28.4;
+  const solidos = [[2, 3, 4], [2.5, 2.5, 5], [3, 3, 3], [2, 2, 6]];
+  return {
+    enc: { programa: 'Ingeniería Civil', grupo: 'Ejemplo', fecha: '', hora: '', integrantes: ['Datos de ejemplo'], monitor: '' },
+    vol: { fluido: 'Agua', T: String(T), esAgua: true, uM: 'g', uV: 'mL', modo: 'total', beaker: String(beaker),
+      filas: [10, 20, 30, 40, 50, 60, 70, 80].map((v) => ({ w: r2(beaker + rA * v), v: String(v) })) },
+    eur: { fluido: 'Agua', T: String(T), esAgua: true, uL: 'cm', uM: 'g', beaker: String(beaker),
+      filas: solidos.map(([a, h, l]) => ({ a: String(a), h: String(h), l: String(l), w: r2(beaker + rA * a * h * l) })) },
+    pic: { uM: 'g', uV: 'mL', Vp: '50',
+      f1: { fluido: 'Agua', esAgua: true, d: [0, 1].map(() => ({ pp: String(pic), pc: r2(pic + rA * 50), T: String(T) })) },
+      f2: { fluido: 'Fluido adicional', d: [0, 1].map(() => ({ pp: String(pic), pc: r2(pic + rF * 50), T: String(T) })) } },
+    den: { f1: { fluido: 'Agua', T: String(T), L: r2(rA * 1000) / 1000 + '' }, f2: { fluido: 'Fluido adicional', T: String(T), L: '0.88' } }
+  };
+}
+
 export default {
   id: 'propiedades',
+  ejemplo,
   guia: 'Mecánica de Fluidos',
   numero: 1,
   titulo: 'Propiedades de los fluidos',

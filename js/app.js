@@ -46,24 +46,27 @@ function vistaPractica(main, p) {
   main.innerHTML = `<nav class="migas"><a href="#">Prácticas</a> / ${esc(p.titulo)}</nav>
     <header class="cab-practica"><div><h1>${esc(p.titulo)}</h1><p class="ref">${esc(p.guia)} · guía del laboratorio, págs. ${esc(p.paginas)}</p></div>
       <div class="acciones">
+        ${p.ejemplo ? '<button class="btn" id="btn-ejemplo">Cargar datos de ejemplo</button>' : ''}
         <button class="btn" id="btn-imprimir">Imprimir / PDF</button>
         <button class="btn" id="btn-exportar">Guardar datos (.json)</button>
         <label class="btn">Abrir datos<input type="file" id="btn-importar" accept=".json" hidden></label>
         <button class="btn btn-sutil" id="btn-limpiar">Borrar todo</button>
       </div></header>
+    ${st._ejemplo ? '<div class="banda-ejemplo"><b>Datos de ejemplo (caso ideal).</b> No corresponden a mediciones reales; sirven para ver cómo se llena el formato y qué resultados se obtienen. Usa «Borrar todo» para empezar con tus datos.</div>' : ''}
     <p class="nota">Para los decimales puedes usar coma o punto (18,5 o 18.5). No uses separador de miles.</p>
     ${encabezado(st, p)}
     <div id="contenido-practica"></div>`;
   const cont = $('#contenido-practica');
   cont.innerHTML = p.render(st);
   const actualizar = () => { p.actualizar(cont, st); store.set(clave(p.id), st); };
-  main.addEventListener('input', (e) => {
+  // se asignan (no se acumulan) para que al recargar la vista no queden manejadores viejos
+  main.oninput = (e) => {
     const t = e.target;
     if (!t.dataset.path) return;
     setPath(st, t.dataset.path, t.type === 'checkbox' ? t.checked : t.value);
     actualizar();
-  });
-  main.addEventListener('change', (e) => {
+  };
+  main.onchange = (e) => {
     const t = e.target;
     if (t.tagName === 'SELECT' && t.dataset.path) {
       // las unidades cambian los encabezados de las tablas: se vuelve a dibujar el formulario
@@ -71,8 +74,20 @@ function vistaPractica(main, p) {
       cont.innerHTML = p.render(st);
       actualizar();
     }
-  });
+  };
   $('#btn-imprimir').onclick = () => window.print();
+  const be = $('#btn-ejemplo');
+  if (be) be.onclick = () => {
+    const tieneDatos = [...cont.querySelectorAll('input, textarea')].some((i) => (i.type === 'checkbox' ? i.checked : i.value.trim() !== ''));
+    if (tieneDatos && !st._ejemplo && !be.dataset.confirmar) {
+      be.dataset.confirmar = '1';
+      be.textContent = 'Reemplaza tus datos. ¿Seguro? Toca otra vez';
+      setTimeout(() => { if (be.isConnected) { delete be.dataset.confirmar; be.textContent = 'Cargar datos de ejemplo'; } }, 3500);
+      return;
+    }
+    store.set(clave(p.id), { ...p.ejemplo(), _ejemplo: true });
+    vistaPractica(main, p);
+  };
   $('#btn-exportar').onclick = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify({ practica: p.id, datos: st }, null, 2)], { type: 'application/json' }));

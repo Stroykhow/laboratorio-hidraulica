@@ -120,8 +120,29 @@ function pintarCalibracion(cont, st, k, conGravimetrico, nombre) {
     : '';
 }
 
+// Datos de ejemplo: caso ideal (no son mediciones reales).
+// Venturi: Q = 0,08·ΔH^0,5 (L/s, ΔH en mmHg) · Orificio: Q = 0,06·ΔH^0,5 · agua a 18 °C.
+function ejemplo() {
+  const T = 18, rho = densidadAgua(T), rec = 1200; // g
+  const r2 = (x) => Math.round(x * 100) / 100, r1 = (x) => Math.round(x * 10) / 10;
+  const pres = (dH) => ({ p1: r1(300 + dH / 2), p2: r1(300 - dH / 2) });
+  const gramos = (qLs, t) => r1(rec + qLs / 1000 * t * rho * 1000); // masa del conjunto en g
+  const dHs = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+  const qV = (dH) => 0.08 * Math.sqrt(dH), qO = (dH) => 0.06 * Math.sqrt(dH);
+  return {
+    enc: { programa: 'Ingeniería Civil', grupo: 'Ejemplo', fecha: '', hora: '', integrantes: ['Datos de ejemplo'], monitor: '' },
+    vol: { uV: 'L', T: String(T), filas: [20, 40, 60, 80, 100].map((dH) => ({ v: '10', t: String(r2(10 / qV(dH))), ...pres(dH) })) },
+    grav: { uM: 'g', T: String(T), rec: String(rec), filas: [20, 40, 60, 80, 100].map((dH) => ({ w: String(gramos(qV(dH), 10)), t: '10' })) },
+    ven: { uM: 'g', uV: 'L', uP: 'mmHg', uQ: 'L/s', T: String(T), rec: String(rec), Kg: '0.081', ng: '0.49',
+      filas: dHs.map((dH) => ({ w: String(gramos(qV(dH), 10)), t: '10', ...pres(dH) })) },
+    ori: { uV: 'L', uP: 'mmHg', uQ: 'L/s', T: String(T), Kg: '0.059', ng: '0.51',
+      filas: dHs.map((dH) => ({ v: '10', t: String(r2(10 / qO(dH))), ...pres(dH) })) }
+  };
+}
+
 export default {
   id: 'aforador',
+  ejemplo,
   guia: 'Mecánica de Fluidos',
   numero: 3,
   titulo: 'Aforador de caudal',

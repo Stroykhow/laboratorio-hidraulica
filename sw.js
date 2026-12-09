@@ -1,6 +1,6 @@
 // Funcionamiento sin conexión: guarda todos los archivos de la plataforma en el equipo.
 // Al publicar cambios, sube el número de VERSION para que los equipos descarguen la nueva versión.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `lab-hidraulica-${VERSION}`;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'css/estilos.css',
