@@ -36,7 +36,8 @@ function vistaInicio(main) {
       <p>Registra los datos de cada práctica tal como en el formato del laboratorio. La plataforma hace los cálculos con las ecuaciones de la guía, genera las gráficas y deja el informe listo para imprimir o guardar en PDF.</p></section>
     ${Object.entries(grupos).map(([g, ps]) => `<section class="bloque"><h2>${esc(g)}</h2><div class="lista-practicas">
       ${ps.map((p) => p.listo
-        ? `<a class="practica" href="#${p.id}"><span class="num">${p.numero}</span><span><strong>${esc(p.titulo)}</strong><small>Guía, págs. ${esc(p.paginas)}</small></span><span class="flecha">→</span></a>`
+        ? `<div class="practica lista"><a class="cubre" href="#${p.id}" aria-label="Abrir ${esc(p.titulo)}"></a><span class="num">${p.numero}</span><span><strong>${esc(p.titulo)}</strong><small>Guía, págs. ${esc(p.paginas)}</small></span>
+            <span class="enlaces"><a class="btn btn-mini btn-primario" href="#${p.id}">Abrir</a>${p.ejemplo ? `<a class="btn btn-mini" href="#${p.id}-ejemplo">Ver ejemplo</a>` : ''}</span></div>`
         : `<div class="practica pendiente"><span class="num">${p.numero}</span><span><strong>${esc(p.titulo)}</strong><small>En preparación</small></span></div>`).join('')}
     </div></section>`).join('')}`;
 }
@@ -44,9 +45,9 @@ function vistaInicio(main) {
 function vistaPractica(main, p) {
   const st = store.get(clave(p.id)) || {};
   main.innerHTML = `<nav class="migas"><a href="#">Prácticas</a> / ${esc(p.titulo)}</nav>
-    <header class="cab-practica"><div><h1>${esc(p.titulo)}</h1><p class="ref">${esc(p.guia)} · guía del laboratorio, págs. ${esc(p.paginas)}</p></div>
+    <header class="cab-practica"><div class="cab-texto"><h1>${esc(p.titulo)}</h1><p class="ref">${esc(p.guia)} · guía del laboratorio, págs. ${esc(p.paginas)}</p></div>
       <div class="acciones">
-        ${p.ejemplo ? '<button class="btn" id="btn-ejemplo">Cargar datos de ejemplo</button>' : ''}
+        ${p.ejemplo ? '<button class="btn btn-primario" id="btn-ejemplo">Cargar datos de ejemplo</button>' : ''}
         <button class="btn" id="btn-imprimir">Imprimir / PDF</button>
         <button class="btn" id="btn-exportar">Guardar datos (.json)</button>
         <label class="btn">Abrir datos<input type="file" id="btn-importar" accept=".json" hidden></label>
@@ -124,8 +125,14 @@ function router() {
   const main = $('#app');
   const nuevo = main.cloneNode(false); // quita listeners anteriores
   main.replaceWith(nuevo);
-  const id = location.hash.slice(1);
+  let id = location.hash.slice(1);
+  const conEjemplo = id.endsWith('-ejemplo');
+  if (conEjemplo) id = id.slice(0, -'-ejemplo'.length);
   const p = PRACTICAS.find((x) => x.id === id && x.listo);
+  if (p && conEjemplo && p.ejemplo) {
+    store.set(clave(p.id), { ...p.ejemplo(), _ejemplo: true });
+    history.replaceState(null, '', `#${p.id}`);
+  }
   if (p) vistaPractica(nuevo, p); else vistaInicio(nuevo);
   window.scrollTo(0, 0);
 }
